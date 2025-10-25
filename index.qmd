@@ -1,0 +1,52 @@
+---
+title: "Diseños lineales mixtos"
+author: "Jhener Visalot Chapa"
+format: html
+---
+# librerias 
+```{r}
+library(tidyverse)
+library(googlesheets4)
+library(lme4)
+library(emmeans)
+```
+
+# Cargar base de datos 
+```{r}
+library(readr)
+fb <- read_csv("C:/Users/User/Downloads/LA MOLINA 2014 POTATO WUE (FB) - fb.csv")
+View(fb)
+```
+
+# Modelo
+
+$$  wue_{tuber} = \mu + bloque + riego + geno + riego*geno + e  $$
+# Análisis de Varianza 
+```{r}
+md <- lmer(formula = twue ~ 0 + (1|bloque) + riego*geno
+           , data = fb)
+
+anova(md)
+
+library(car)
+
+Anova(md)
+```
+
+# librerias 
+```{r}
+library(lme4)
+library(emmeans)
+library(multcomp)
+library(multcompView)
+library(ggplot2)
+library(dplyr)
+
+# Modelo mixto
+md <- lmer(twue ~ 0 + (1|bloque) + riego*geno, data = fb)
+
+# ANOVA tipo II o III según interés
+library(car)
+Anova(md, type = 3)
+```
+
